@@ -1,7 +1,7 @@
 ---
 title: "Allied Work - Why I built it"
 description: "My thoughts as I went through building Allied Work."
-pubDate: 2026-11-__
+pubDate: 2026-11-02
 tags: ["LEGO", "Python", "Server"]
 ---
 

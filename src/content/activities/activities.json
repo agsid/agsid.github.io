@@ -1,45 +1,60 @@
 [
   {
+    "id": "taekwondo",
     "order": 1,
     "name": "Taekwondo",
     "role": "Student",
     "period": "Current",
     "desc": "Practicing martial arts discipline, forms (poomsae), and sparring while building physical endurance and advancing through belt ranks.",
-    "tags": ["Martial Arts"]
+    "tags": [
+      "Martial Arts"
+    ]
   },
   {
+    "id": "singultech-robotics",
     "order": 2,
     "name": "SingulTech Robotics",
     "role": "Team Member",
     "period": "Current",
     "desc": "Collaborating on competitive robotics design, mechanical assembly, and programming autonomous and driver-controlled subroutines.",
-    "tags": ["Robotics"],
+    "tags": [
+      "Robotics"
+    ],
     "url": "https://singul.tech/"
   },
   {
+    "id": "robolyst",
     "order": 3,
     "name": "Robolyst",
     "role": "Team Member",
     "period": "Current",
     "desc": "Contributing to software logic, CAD drafting, and strategy formulation for regional robotics competitions.",
-    "tags": ["Robotics"],
+    "tags": [
+      "Robotics"
+    ],
     "url": "https://robolyst.org"
   },
   {
+    "id": "cross-country",
     "order": 4,
     "name": "Cross Country",
     "role": "Runner",
     "period": "Current",
     "desc": "Training and competing in long-distance races, building mental resilience and cardiovascular endurance during the season.",
-    "tags": ["Sports"]
+    "tags": [
+      "Sports"
+    ]
   },
   {
+    "id": "singultech",
     "order": 5,
     "name": "SingulTech",
     "role": "Jr. Mentor",
     "period": "Current",
     "desc": "Guiding junior team members through fundamentals of robotics programming, mechanical troubleshooting, and match workflow.",
-    "tags": ["Mentoring"],
+    "tags": [
+      "Mentoring"
+    ],
     "url": "https://singul.tech/"
   }
 ]
