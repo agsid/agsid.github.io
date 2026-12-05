@@ -11,6 +11,7 @@ const awards = (await getCollection("awards")).sort(
 ---
 
 <BaseLayout
+    breadcrumbs={[{ name: "Awards", path: "/awards/" }]}
     title="Awards"
     description="Awards and competition recognition for Siddharth Agrawal — robotics and CTF competitions."
 >

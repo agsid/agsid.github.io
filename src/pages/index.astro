@@ -4,7 +4,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import CursorSelectAnimation from "../components/CursorSelectAnimation.astro";
 import { Image } from "astro:assets";
-import sidPhoto from "../assets/sid.jpg";
+import sidPhoto from "../assets/sid-portrait.jpg";
 
 const projects = (await getCollection("projects"))
     .filter((p) => p.data.featured && !p.data.versionOf)
@@ -13,7 +13,7 @@ const posts = (await getCollection("blog"))
     .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
     .slice(0, 2);
 
-const NAME = "Siddharth Agrawal";
+const NAME = "Sid Agrawal";
 
 // The About heading, split into the lines the cursor animation draws.
 const aboutHeadingLines = [
@@ -107,7 +107,7 @@ const mechanical = [
 ];
 ---
 
-<BaseLayout title="Siddharth Agrawal">
+<BaseLayout title="Sid Ag">
     <main>
         <section class="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 py-24 text-center">
             <!-- Floating badges scattered around the hero (desktop) -->
@@ -194,7 +194,7 @@ const mechanical = [
                 </p>
                 <div class="relative mx-auto inline-block">
                     <h1
-                        class="font-name border-[3px] border-[color:var(--color-accent)] px-4 py-1 text-[clamp(3.5rem,15vw,11rem)] leading-[1.05] font-bold uppercase dark:border-[color:var(--color-accent-dark)]"
+                        class="font-name border-[3px] border-[color:var(--color-accent)] px-4 py-1 text-[clamp(2.25rem,10vw,6.5rem)] leading-[1.05] font-bold uppercase dark:border-[color:var(--color-accent-dark)]"
                         aria-label={NAME}
                     >
                         <span
@@ -254,10 +254,10 @@ const mechanical = [
                 <div class="mx-auto w-44 overflow-hidden rounded-3xl shadow-[0_16px_40px_rgba(0,0,0,0.1)] sm:w-52 md:mx-0 md:w-full">
                     <Image
                         src={sidPhoto}
-                        alt="Sid Agrawal"
+                        alt="Sid Agrawal, student developer, standing on a deck overlooking a wooded river valley in Connecticut"
                         widths={[220, 440]}
                         sizes="(min-width: 768px) 220px, 13rem"
-                        class="aspect-[4/5] w-full object-cover"
+                        class="aspect-[4/5] w-full object-cover object-[44%_50%]"
                     />
                 </div>
                 <div>

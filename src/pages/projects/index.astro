@@ -10,7 +10,7 @@ const all = (await getCollection("projects"))
 const featured = all.filter((p) => p.data.featured);
 ---
 
-<BaseLayout title="Projects" description="Case studies for Robolyst, SingulTech, CTFTC, and AlliedAlgos — projects built by Sid Agrawal.">
+<BaseLayout breadcrumbs={[{ name: "Projects", path: "/projects/" }]} title="Projects" description="Case studies for Robolyst, SingulTech, CTFTC, and AlliedAlgos — projects built by Sid Agrawal.">
   <main class="px-6 py-16">
     <div class="mx-auto max-w-5xl">
       <p class="font-hand text-2xl text-[color:var(--color-accent)] dark:text-[color:var(--color-accent-dark)]">

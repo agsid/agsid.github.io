@@ -42,7 +42,7 @@ const projectSchema = {
 };
 ---
 
-<BaseLayout title={title} description={summary} type="article" publishedDate={date} tags={tags} schema={projectSchema}>
+<BaseLayout breadcrumbs={[{ name: "Projects", path: "/projects/" }, { name: title, path: `/projects/${project.id}/` }]} title={title} description={summary} type="article" publishedDate={date} tags={tags} schema={projectSchema}>
   <main class="px-6 py-16">
     <div class="mx-auto max-w-2xl">
       <a href="/projects/" class="text-sm font-semibold text-black/50 hover:text-black dark:text-white/50 dark:hover:text-white">

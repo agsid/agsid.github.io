@@ -2,7 +2,7 @@
 import { Font, getImage } from "astro:assets";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
-import ogSource from "../assets/sid.jpg";
+import ogSource from "../assets/sid-portrait.jpg";
 import logoSource from "../assets/sidlogo.png";
 import "../styles/global.css";
 
@@ -16,6 +16,8 @@ interface Props {
     tags?: string[];
     /** Extra JSON-LD injected on top of the site-wide graph. */
     schema?: Record<string, unknown>;
+    /** Breadcrumb trail after "Home", e.g. [{ name: "Projects", path: "/projects/" }]. */
+    breadcrumbs?: { name: string; path: string }[];
     noindex?: boolean;
 }
 
@@ -27,6 +29,7 @@ const {
     modifiedDate,
     tags = [],
     schema,
+    breadcrumbs = [],
     noindex = false,
 } = Astro.props;
 
@@ -123,7 +126,7 @@ const graph: Record<string, unknown>[] = [
             { "@type": "Language", name: "Hindi" },
             { "@type": "Language", name: "Spanish" },
         ],
-        sameAs: [GITHUB],
+        sameAs: [GITHUB, "https://robotics-catalyst.org"],
     },
     {
         "@type": "WebSite",
@@ -160,6 +163,21 @@ const graph: Record<string, unknown>[] = [
     },
 ];
 
+if (breadcrumbs.length) {
+    graph.push({
+        "@type": "BreadcrumbList",
+        "@id": `${canonicalURL.href}#breadcrumbs`,
+        itemListElement: [{ name: "Home", path: "/" }, ...breadcrumbs, ...(breadcrumbs.at(-1)?.path === Astro.url.pathname ? [] : [{ name: title, path: Astro.url.pathname }])]
+            .filter((c, i, a) => a.findIndex((x) => x.path === c.path) === i)
+            .map((c, i) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                name: c.name,
+                item: new URL(c.path, Astro.site).href,
+            })),
+    });
+}
+
 if (schema) graph.push(schema);
 
 const jsonLd = { "@context": "https://schema.org", "@graph": graph };
@@ -183,6 +201,13 @@ const jsonLd = { "@context": "https://schema.org", "@graph": graph };
         <meta name="description" content={description} />
         <meta name="keywords" content={keywords.join(", ")} />
         <meta name="author" content={AUTHOR} />
+        <meta name="creator" content={AUTHOR} />
+        <meta name="publisher" content={AUTHOR} />
+        <meta name="application-name" content={SITE_NAME} />
+        <meta name="apple-mobile-web-app-title" content={SITE_NAME} />
+        <meta name="format-detection" content="telephone=no" />
+        <meta name="referrer" content="strict-origin-when-cross-origin" />
+        <meta name="rating" content="general" />
         <link rel="canonical" href={canonicalURL} />
 
         {noindex ? (
@@ -253,7 +278,13 @@ const jsonLd = { "@context": "https://schema.org", "@graph": graph };
             content="#121214"
         />
         <meta name="color-scheme" content="light dark" />
-        <link rel="sitemap" href="/sitemap-index.xml" />
+        <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap-index.xml" />
+        <link rel="alternate" type="application/rss+xml" title={`${SITE_NAME} — Journal`} href="/rss.xml" />
+        <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
+        <link rel="author" href="/about/" />
+        <link rel="me" href={GITHUB} />
+        <link rel="me" href="https://robotics-catalyst.org" />
+        <link rel="preconnect" href="https://github.com" crossorigin />
 
         <Font cssVariable="--font-display" preload />
         <Font cssVariable="--font-body" preload />

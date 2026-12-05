@@ -14,10 +14,40 @@ const focus = [
         desc: "Build websites for teams and organizations to enhance their online presence and drive traffic.",
     },
 ];
+
+// Visible Q&A — also emitted as FAQPage JSON-LD so answer engines can quote it.
+const faqs = [
+    {
+        q: "Who is Sid Agrawal?",
+        a: "Siddharth (Sid) Agrawal is a student developer based in Connecticut who builds robotics team software and fast web apps, and designs and builds custom metal robots for FTC (FIRST Tech Challenge).",
+    },
+    {
+        q: "What does Sid Agrawal work on?",
+        a: "Two things: robotics (designing robots in Onshape CAD, 3D printing parts, assembling them and programming them in Java and C++) and web (building websites and tools for teams and organizations).",
+    },
+    {
+        q: "What technologies does Sid use?",
+        a: "Astro, Svelte, Java, Python, Arduino, and CAD with 3D printing.",
+    },
+    {
+        q: "How can I contact Sid?",
+        a: "Email contact@sidagrawal.com about internships, collaborations, or robotics and web projects, or find him on GitHub at github.com/agsid.",
+    },
+];
+const faqSchema = {
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+};
 ---
 
 <BaseLayout
+    breadcrumbs={[{ name: "About", path: "/about/" }]}
     title="About"
+    schema={faqSchema}
     description="About Sid Agrawal — a student developer building robotics software and web platforms in Connecticut."
 >
     <main class="px-6 py-16">
@@ -83,6 +113,16 @@ const focus = [
             <div class="mt-14">
                 <BranchTimeline />
             </div>
+
+            <h2 class="mt-14 font-display text-2xl font-bold">Quick answers</h2>
+            <dl class="mt-6 space-y-5">
+                {faqs.map((f) => (
+                    <div>
+                        <dt class="font-display font-bold">{f.q}</dt>
+                        <dd class="mt-1 text-black/60 dark:text-white/60">{f.a}</dd>
+                    </div>
+                ))}
+            </dl>
 
             <div class="mt-14 rounded-2xl border border-black/10 p-6 text-center dark:border-white/10">
                 <p class="text-black/60 dark:text-white/60">
