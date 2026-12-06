@@ -10,8 +10,8 @@ date: 2026-12-05
 ---
 
 <div class="not-prose mb-8 flex flex-wrap items-center gap-3">
-  <a href="https://github.com/agsid/drift-browser/releases/download/v1.0.0/Drift-1.0.0-win.zip" class="rounded-full bg-[color:var(--color-accent)] px-5 py-2.5 text-sm font-semibold text-white">Download for Windows ↓</a>
-  <a href="https://github.com/agsid/drift-browser/releases/download/v1.0.0/Drift-1.0.0.AppImage" class="rounded-full border-2 border-black/80 px-5 py-2.5 text-sm font-semibold dark:border-white/70">Download for Linux ↓</a>
+  <a href="https://github.com/agsid/drift-browser/releases/latest/download/Drift-Setup.exe" class="rounded-full bg-[color:var(--color-accent)] px-5 py-2.5 text-sm font-semibold text-white">Download for Windows ↓</a>
+  <a href="https://github.com/agsid/drift-browser/releases/latest/download/Drift.AppImage" class="rounded-full border-2 border-black/80 px-5 py-2.5 text-sm font-semibold dark:border-white/70">Download for Linux ↓</a>
 </div>
 
 ## Overview
@@ -30,5 +30,7 @@ Drift is a web browser I built on Chromium (through Electron). It started from w
 
 ## Install
 
-- **Windows**: unzip the download and run `Drift.exe`. The app isn't code-signed yet, so Windows may warn you first: click *More info → Run anyway*.
-- **Linux**: make the AppImage executable (`chmod +x Drift-1.0.0.AppImage`) and open it.
+- **Windows**: run `Drift-Setup.exe`. It installs Drift for your user (no admin needed) and opens it. The app isn't code-signed yet, so Windows may warn you first: click *More info → Run anyway*.
+- **Linux**: make the AppImage executable (`chmod +x Drift.AppImage`) and open it.
+
+After that Drift keeps itself up to date: new versions download in the background and install the next time you close it.
