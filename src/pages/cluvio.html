@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cluvio page map</title>
+<meta name="claude:search" content="A clickable flow chart of every page in the Cluvio school clubs app and the links between them. Pick a role (visitor, student, president, advisor, school admin, owner) to see where that person lands after sign-in and where each page lets them go next. Click a page to list its exits and entrances. A sitemap or navigation map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f6fb,#0e0e17);--card:light-dark(#fff,#1a1a28);--ink:light-dark(#14141f,#ecebf6);--soft:light-dark(#5d5d73,#a3a2b8);--line:light-dark(#d9d8e6,#33334a);--brand:#4F46E5;--brand2:light-dark(#4F46E5,#8b85ff);--hot:#f97316}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--brand);color:#fff;padding:28px 20px 22px}
+header div,main{max-width:1400px;margin:0 auto}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 8px;font-weight:800}
+header p{margin:0;max-width:70ch;opacity:.9}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.roles button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #ffffff70;background:transparent;color:#fff;cursor:pointer}
+.roles button[aria-pressed=true]{background:#fff;color:var(--brand);border-color:#fff}
+button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+main{padding:18px 16px 40px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+@media(max-width:980px){main{grid-template-columns:minmax(0,1fr)}}
+.bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px;color:var(--soft);margin-bottom:10px}
+.bar label{display:flex;gap:6px;align-items:center;min-height:44px;cursor:pointer}
+.bar input{width:18px;height:18px;accent-color:var(--brand)}
+.chip{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:26px;height:0;border-top:2px solid var(--brand2)}
+.sw.tab{border-top:2px dashed var(--soft)}.sw.auto{border-top:2px dotted var(--hot)}
+.global{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14px;margin-bottom:12px}
+.global b{color:var(--brand2)}
+#wrap{position:relative;overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+#cols{position:relative;display:flex;gap:64px;width:max-content;z-index:1}
+.col{display:flex;flex-direction:column;gap:12px;width:190px}
+.col h3{margin:0 0 2px;font-size:13px;color:var(--soft);font-weight:600}
+.node{all:unset;box-sizing:border-box;display:block;cursor:pointer;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:9px 11px;transition:opacity .2s,border-color .2s}
+.node b{display:block;font-size:15px}
+.node small{display:block;font-size:12.5px;color:var(--soft);overflow-wrap:anywhere}
+.node.start{border-color:var(--brand2)}
+.node.sel{border-color:var(--hot);box-shadow:0 0 0 3px color-mix(in srgb,var(--hot) 30%,transparent)}
+.node.dim{opacity:.28}
+.node:focus-visible{outline:3px solid var(--hot)}
+#svg{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:visible;color:var(--brand2)}
+#svg path{fill:none;stroke-width:1.6;opacity:.55;transition:opacity .2s}
+#svg path.tab{stroke:var(--soft);stroke-dasharray:5 5;opacity:.35}
+#svg path.auto{stroke:var(--hot);stroke-dasharray:2 4}
+#svg path.link{stroke:var(--brand2)}
+#svg path.dim{opacity:.06}#svg path.hi{opacity:1;stroke-width:2.4}
+aside{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;position:sticky;top:12px}
+aside h2{font-size:22px;margin:0 0 2px;line-height:1.15}
+aside .route{font-size:13px;color:var(--soft);margin:0 0 10px;overflow-wrap:anywhere}
+aside h4{margin:16px 0 6px;font-size:13px;color:var(--soft);font-weight:600}
+aside ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+aside li button{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;padding:8px 10px;border-radius:10px;background:var(--bg);font-size:14.5px}
+aside li button:focus-visible{outline:3px solid var(--hot)}
+aside li span{display:block;font-size:12.5px;color:var(--soft)}
+.note{font-size:13.5px;color:var(--soft);margin-top:10px}
+.flag{margin-top:12px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--hot) 14%,transparent);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div>
+<h1>Where each person can go in Cluvio</h1>
+<p>Pick a role. Columns show how many taps a page is from the sign-in page. Click any page to see every way out of it and every way in.</p>
+<div class="roles" id="roles" role="group" aria-label="Role"></div>
+</div></header>
+<main>
+<section>
+<div class="global" id="global"></div>
+<div class="bar">
+<span class="chip"><i class="sw"></i>Link on the page</span>
+<span class="chip"><i class="sw auto"></i>Automatic (after sign-in, redirect)</span>
+<label><input type="checkbox" id="showTabs"> <span class="chip"><i class="sw tab"></i>Show tab bar, bell and avatar links</span></label>
+</div>
+<div id="wrap"><svg id="svg" aria-hidden="true"></svg><div id="cols"></div></div>
+<p class="note">Read from the code on 2026-12-20 (src/lib/routes.ts and every link that uses it). Web and Android show the tab bar at the bottom; the iOS app draws the same tabs natively.</p>
+</section>
+<aside id="side" aria-live="polite"></aside>
+</main>
+<script>
+{
+const ROLES=[['visitor','Visitor (signed out)'],['student','Student'],['president','President'],['advisor','Advisor'],['admin','School admin'],['owner','Owner']];
+const SCHOOL=['student','president','advisor','admin'], LEAD=['president','advisor','admin'], ALL=['visitor',...SCHOOL,'owner'];
+const P={
+ home:['Landing + sign-in','/','The front door: what Cluvio is, the sign-in card, and a “Just looking?” link.'],
+ publicClubs:['Clubs (public)','/clubs  ·  /schools/<school>','Signed-out browsing of a school’s clubs. A guest bar asks them to sign in (or, for a listed school, to contact us).'],
+ overview:['Overview','/overview','Home once signed in: the week ahead, announcements, invitations and your clubs. /my-clubs redirects here.'],
+ clubs:['Clubs','/clubs','Browse, search, filter and save clubs; students can propose a new club here.'],
+ club:['Club page','/clubs/<club>','One club: details, meetings, newsletters. Join, save, or (leaders) manage. Advisors and admins cancel or move meetings here.'],
+ manage:['Manage club','/clubs/<club>/manage','Tabs: Members (requests, roster, co-presidents), Meetings (attendance), News (newsletters). Club fair sign.'],
+ calendar:['Calendar','/calendar','Every meeting at the school, or just yours; cancelled/moved meetings, days off, calendar feed.'],
+ notifications:['Notifications','/notifications','The bell: news, meeting changes, answers to requests, invitations.'],
+ profile:['Account','/profile','Who you are, shortcuts for your role, join requests, reminders, school switch, sign out. /settings redirects here.'],
+ admin:['Admin','/admin','Tabs: New (club proposals, import), Message (whole school), Roles (people), School (settings, days off, fees).'],
+ owner:['Owner console','/owner','Sections: Overview, Schools, Outreach, Emails, Owners, Database, Live test.'],
+ ownerSchool:['Owner: one school','/owner/schools/<school>','One school’s details, public link and clubs.'],
+ docs:['About / Terms / Privacy / Student data','/about  /terms  /privacy  /student-data','Public text pages, linked from the footer and the sign-in card.'],
+ notFound:['Not found (404)','any unknown address','Only way out is back to the landing page.'],
+};
+// [from,to,label,roles,kind]
+const E=[
+ ['home','overview','After sign-in',['student','president','advisor','admin'],'auto'],
+ ['home','admin','After sign-in, if the admin is in no club',['admin'],'auto'],
+ ['home','owner','After sign-in',['owner'],'auto'],
+ ['home','publicClubs','“Just looking?” browse clubs',['visitor'],'link'],
+ ['home','docs','Terms, Privacy (sign-in card) and footer',ALL,'link'],
+ ['publicClubs','club','Open a club card',['visitor'],'link'],
+ ['publicClubs','home','Guest bar: Sign in',['visitor'],'link'],
+ ['club','home','Join → Sign in (comes back here after)',['visitor'],'link'],
+ ['club','publicClubs','Back to the school’s clubs',['visitor','owner'],'link'],
+ ['overview','calendar','Week ahead: see the full calendar',SCHOOL,'link'],
+ ['overview','club','A meeting or club in the schedule',SCHOOL,'link'],
+ ['overview','clubs','Find clubs (empty state)',SCHOOL,'link'],
+ ['clubs','club','Club card / matcher / new club you proposed',SCHOOL,'link'],
+ ['club','clubs','Back to clubs',SCHOOL,'link'],
+ ['club','manage','Manage this club / Send a newsletter',LEAD,'link'],
+ ['manage','club','Club page',LEAD,'link'],
+ ['manage','clubs','Back',LEAD,'link'],
+ ['manage','profile','Back to your account',LEAD,'link'],
+ ['calendar','club','A meeting',SCHOOL,'link'],
+ ['calendar','clubs','Find clubs (empty state)',SCHOOL,'link'],
+ ['notifications','club','News, request answered',SCHOOL,'link'],
+ ['notifications','manage','Someone asked to join; your club idea was approved',['president','advisor','admin','student'],'link'],
+ ['notifications','overview','Invitation to co-lead (opens Overview)',['student','president'],'link'],
+ ['profile','admin','School admin / Message the school',['admin'],'link'],
+ ['profile','clubs','Every club / Find a club / Saved clubs',SCHOOL,'link'],
+ ['profile','calendar','School calendar / My calendar',SCHOOL,'link'],
+ ['profile','manage','Run / Manage <club>',['president','advisor'],'link'],
+ ['profile','club','Cancel or move a meeting',['advisor'],'link'],
+ ['profile','docs','About, What we store about students',[...SCHOOL,'owner'],'link'],
+ ['profile','home','Sign out',[...SCHOOL,'owner'],'link'],
+ ['profile','owner','Owner console',['owner'],'link'],
+ ['admin','club','A proposal or imported club',['admin'],'link'],
+ ['admin','profile','Back to account',['admin'],'link'],
+ ['owner','ownerSchool','A school card',['owner'],'link'],
+ ['owner','profile','Account',['owner'],'link'],
+ ['owner','home','Sign out',['owner'],'link'],
+ ['ownerSchool','owner','Back to console',['owner'],'link'],
+ ['ownerSchool','publicClubs','The school’s public club list',['owner'],'link'],
+ ['ownerSchool','profile','Account',['owner'],'link'],
+ ['notFound','home','Go home',ALL,'link'],
+ ['docs','home','Wordmark / back',ALL,'link'],
+];
+const TAB=['overview','clubs','calendar'];
+const tabEdges=r=>{
+ if(r==='visitor')return[];
+ if(r==='owner')return['owner','ownerSchool','profile'].flatMap(f=>[[f,'profile','Avatar (top right)',['owner'],'tab']]).filter(e=>e[0]!=='profile');
+ const tabs=r==='admin'?[...TAB,'admin']:TAB;
+ const pages=['overview','clubs','club','manage','calendar','notifications','profile',...(r==='admin'?['admin']:[])].filter(p=>r==='student'?p!=='manage':true);
+ const out=[];
+ for(const f of pages){for(const t of tabs)if(t!==f)out.push([f,t,'Bottom tab: '+P[t][0],[r],'tab']);
+  if(f!=='notifications')out.push([f,'notifications','Bell',[r],'tab']);
+  if(f!=='profile')out.push([f,'profile','Avatar (top right)',[r],'tab']);}
+ return out;
+};
+const GLOBAL={
+ visitor:'No tab bar. A <b>guest bar</b> on club pages asks them to sign in. Footer: About, Terms, Privacy, Student data, Contact.',
+ owner:'No tab bar (the owner has no school). <b>Avatar</b> (top right) → Account. The owner can open a school’s public club list as a guest.',
+ admin:'Everywhere signed in: <b>bottom tabs</b> Overview · Clubs · Calendar · Admin, <b>bell</b> → Notifications, <b>avatar</b> → Account.',
+ def:'Everywhere signed in: <b>bottom tabs</b> Overview · Clubs · Calendar, <b>bell</b> → Notifications, <b>avatar</b> → Account. Settings lives inside Account.'};
+const FLAGS={
+ notifications:'An invitation to co-lead opens Overview, not the invitation itself. School-wide news links back to Notifications (a loop).',
+ docs:'Docs pages use a different layout from the app (no tabs), so the way back is the wordmark or browser back.',
+ manage:'Students reach Manage only after their club idea is approved, from the notification.',
+ notFound:'No link to Clubs or Overview, only home.',
+ profile:'Account doubles as Settings: /settings just redirects here.'};
+let role='student',sel=null,showTabs=false;
+const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const edges=()=>[...E.filter(e=>e[3].includes(role)),...tabEdges(role)];
+function levels(){
+ const es=edges(),lv={home:0},q=['home'];
+ while(q.length){const n=q.shift();for(const e of es)if(e[0]===n&&!(e[1]in lv)){lv[e[1]]=lv[n]+1;q.push(e[1])}}
+ lv.notFound=99; // reachable from any broken link: its own column
+ return lv;
+}
+function render(){
+ $('roles').innerHTML=ROLES.map(([k,l])=>`<button type="button" data-r="${k}" aria-pressed="${k===role}">${l}</button>`).join('');
+ $('global').innerHTML=GLOBAL[role]||GLOBAL.def;
+ const lv=levels(),max=Math.max(...Object.values(lv).filter(v=>v<99)),cols=[];
+ for(let i=0;i<=max;i++)cols.push(Object.keys(lv).filter(k=>lv[k]===i));
+ cols.push(['notFound']);
+ const names=['Start','1 tap away','2 taps away','3 taps away','4 taps away','5 taps away'];
+ $('cols').innerHTML=cols.map((c,i)=>`<div class="col"><h3>${i===cols.length-1?'Any broken link':names[i]||i+' taps'}</h3>${c.map(k=>`<button type="button" class="node${k==='home'?' start':''}" data-n="${k}"><b>${esc(P[k][0])}</b><small>${esc(P[k][1])}</small></button>`).join('')}</div>`).join('');
+ if(sel&&!(sel in lv))sel=null;
+ draw();side();
+}
+function draw(){
+ const svg=$('svg'),wrap=$('wrap'),cols=$('cols'),W=cols.scrollWidth+36,H=cols.scrollHeight+36,o=cols.getBoundingClientRect();
+ svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const pos=k=>{const el=cols.querySelector(`[data-n="${k}"]`);if(!el)return null;const r=el.getBoundingClientRect();return{l:r.left-o.left+18,r:r.right-o.left+18,y:r.top-o.top+18+r.height/2}};
+ let s=`<defs>${['link','tab','auto'].map(k=>`<marker id="m-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${k==='link'?'currentColor':k==='auto'?'#f97316':'#8a8aa0'}" stroke="none"/></marker>`).join('')}</defs>`;
+ for(const e of edges()){
+  if(e[4]==='tab'&&!showTabs&&e[0]!==sel)continue;
+  const a=pos(e[0]),b=pos(e[1]);if(!a||!b)continue;
+  let d;
+  if(b.l>a.r){const x1=a.r,x2=b.l-2,m=(x1+x2)/2;d=`M${x1} ${a.y}C${m} ${a.y} ${m} ${b.y} ${x2} ${b.y}`}
+  else if(Math.abs(b.l-a.l)<5){const x=a.l,bend=x-28-Math.min(40,Math.abs(b.y-a.y)/8);d=`M${x} ${a.y}C${bend} ${a.y} ${bend} ${b.y} ${x-2} ${b.y}`}
+  else{const x1=a.l,x2=b.r+2,m=(x1+x2)/2,dy=Math.max(a.y,b.y)+30;d=`M${x1} ${a.y}C${m} ${dy} ${m} ${dy} ${x2} ${b.y}`}
+  const on=sel&&(e[0]===sel||e[1]===sel);
+  s+=`<path class="${e[4]}${sel?(on?' hi':' dim'):''}" d="${d}" marker-end="url(#m-${e[4]})"/>`;
+ }
+ svg.innerHTML=s;
+ const nb=new Set(sel?[sel,...edges().filter(e=>e[0]===sel||e[1]===sel).map(e=>e[0]===sel?e[1]:e[0])]:[]);
+ cols.querySelectorAll('.node').forEach(n=>{n.classList.toggle('sel',n.dataset.n===sel);n.classList.toggle('dim',!!sel&&!nb.has(n.dataset.n))});
+}
+function side(){
+ const el=$('side');
+ if(!sel){el.innerHTML=`<h2>${esc(ROLES.find(r=>r[0]===role)[1])}</h2><p class="route">Click a page in the chart.</p><p>The orange dotted arrows are where this person lands after signing in. Solid arrows are links on the page itself. Tick the box to add the tab bar, bell and avatar, which are on every signed-in page.</p>`;return}
+ const es=edges(),grp=(list,dir)=>{const m=new Map();for(const e of list){const k=dir?e[1]:e[0];if(!m.has(k))m.set(k,[]);m.get(k).push(e[2])}return[...m].map(([k,ls])=>`<li><button type="button" data-n="${k}">${esc(P[k][0])}<span>${esc([...new Set(ls)].join(' · '))}</span></button></li>`).join('')||'<li class="note">None</li>'};
+ el.innerHTML=`<h2>${esc(P[sel][0])}</h2><p class="route">${esc(P[sel][1])}</p><p>${esc(P[sel][2])}</p>
+ <h4>From here you can go to</h4><ul>${grp(es.filter(e=>e[0]===sel),1)}</ul>
+ <h4>You arrive here from</h4><ul>${grp(es.filter(e=>e[1]===sel),0)}</ul>
+ ${FLAGS[sel]?`<div class="flag">${esc(FLAGS[sel])}</div>`:''}`;
+}
+document.addEventListener('click',ev=>{
+ const r=ev.target.closest('[data-r]');if(r){role=r.dataset.r;sel=null;save();render();return}
+ const n=ev.target.closest('[data-n]');if(n){sel=sel===n.dataset.n&&n.closest('#cols')?null:n.dataset.n;draw();side();if(!n.closest('#cols'))document.querySelector(`#cols [data-n="${sel}"]`)?.scrollIntoView({block:'nearest',inline:'nearest'})}
+});
+$('showTabs').addEventListener('change',e=>{showTabs=e.target.checked;save();draw()});
+function save(){try{localStorage.setItem('cluvio-map',JSON.stringify({role,showTabs}))}catch{}}
+try{const s=JSON.parse(localStorage.getItem('cluvio-map')||'null');if(s){role=s.role||role;showTabs=!!s.showTabs;$('showTabs').checked=showTabs}}catch{}
+const ro=new ResizeObserver(()=>draw());ro.observe($('cols'));
+render();
+}
+</script>
+</body>
+</html>
