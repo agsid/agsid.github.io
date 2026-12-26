@@ -1,14 +1,10 @@
-import { getCollection } from "astro:content";
+import { getPosts, getProjects } from "../lib/data";
 import type { APIRoute } from "astro";
 
 export const GET: APIRoute = async ({ site }) => {
   const u = (p: string) => new URL(p, site).href;
-  const projects = (await getCollection("projects"))
-    .filter((p) => !p.data.versionOf)
-    .sort((a, b) => a.data.order - b.data.order);
-  const posts = (await getCollection("blog")).sort(
-    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-  );
+  const projects = (await getProjects()).filter((p) => !p.data.versionOf);
+  const posts = await getPosts();
 
   const body = `# Siddharth Agrawal
 

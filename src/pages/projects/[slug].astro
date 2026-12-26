@@ -1,20 +1,15 @@
 ---
-import { getCollection, render } from "astro:content";
-import { Image } from "astro:assets";
+import { getProjects } from "../../lib/data";
+import { renderMarkdown } from "../../lib/markdown";
+import MediaImage from "../../components/MediaImage.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import VersionSwitcher from "../../components/VersionSwitcher.astro";
 
-export async function getStaticPaths() {
-  const projects = await getCollection("projects");
-  return projects.map((project) => ({
-    params: { slug: project.id },
-    props: { project, allProjects: projects },
-  }));
-}
-
-const { project, allProjects } = Astro.props;
+const allProjects = await getProjects();
+const project = allProjects.find((p) => p.id === Astro.params.slug);
+if (!project) return Astro.rewrite("/404/");
 const { title, summary, tags, learned, url, github, color, versionOf, versionLabel, date, image, imageAlt } = project.data;
-const { Content } = await render(project);
+const html = await renderMarkdown(project.body);
 
 // A project is either the parent of a version family or one of its versions —
 // either way, gather the whole family so every version can link to the others.
@@ -93,13 +88,11 @@ const projectSchema = {
 
       {image && (
         <figure class="mt-10 overflow-hidden rounded-2xl border-2 border-black/80 shadow-[5px_5px_0_#000] dark:border-white/70 dark:shadow-[5px_5px_0_rgba(255,255,255,0.25)]">
-          <Image src={image} alt={imageAlt ?? title} widths={[640, 1280]} sizes="(min-width: 768px) 42rem, 100vw" class="block w-full" />
+          <MediaImage src={image} alt={imageAlt ?? title} widths={[640, 1280]} sizes="(min-width: 768px) 42rem, 100vw" class="block w-full" />
         </figure>
       )}
 
-      <article class="prose-case mt-10">
-        <Content />
-      </article>
+      <article class="prose-case mt-10" set:html={html} />
 
       {learned.length > 0 && (
         <section class="mt-10 rounded-2xl border-2 border-black/80 bg-white/60 p-6 shadow-[4px_4px_0px_#000] dark:border-white/70 dark:bg-[#1b1b1f]/60 dark:shadow-[4px_4px_0px_rgba(255,255,255,0.25)]">

@@ -1,17 +1,17 @@
 ---
-import { Image } from "astro:assets";
+import MediaImage from "./MediaImage.astro";
 
 const { project, index = 0 } = Astro.props;
 const { title, summary, tags, url, github, color, order, date, image, imageAlt } = project.data;
 
 const num = String(order).padStart(2, "0");
 const dateLabel = date
-  ? date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
+  ? date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })
   : null;
-// The "PNG bears-website.png" chip. Built from the id and format rather than
-// image.src — touching .src makes Astro emit the unoptimised original too.
-const filename = image ? `${project.id}.${image.format}` : null;
-const ext = image?.format?.toUpperCase() ?? null;
+// The "PNG bears-website.png" chip.
+const format = image?.split(".").pop();
+const filename = format ? `${project.id}.${format}` : null;
+const ext = format?.toUpperCase() ?? null;
 
 // Pick whichever ink — near-black or near-white — has the higher WCAG
 // contrast ratio against the card's own colour, so text stays readable
@@ -102,7 +102,7 @@ const tabOffset = Math.min(index, 7) * 235;
 
         <div class="relative">
           {image ? (
-            <Image
+            <MediaImage
               src={image}
               alt={imageAlt ?? title}
               widths={[480, 960]}

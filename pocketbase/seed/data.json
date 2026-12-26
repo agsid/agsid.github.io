@@ -1,0 +1,821 @@
+{
+  "projects": [
+    {
+      "slug": "alliedalgos",
+      "title": "Allied Algoriothms Webstie",
+      "summary": "An informational website for my FLL team. It included opensource projects i learned about databses, discord webshooks, asnd frameworks. I made many different versions of this ending up with 5 versions.",
+      "tags": [
+        "Astro",
+        "GitHub Pages",
+        "TOML"
+      ],
+      "url": "https://alliedalgos.org",
+      "color": "#7ee08a",
+      "featured": true,
+      "order": 4,
+      "date": "2026-03-10",
+      "body": "## Overview\n\nAlliedAlgorithms website was initailly made to spread word about our fll team. Our team worked hard throughout the season abnd made many opensoureec projects which we let otehr teas download and we hooked up a discord webhook to count each download,\n## What it does\n\n- Includes info on members and past seasons\n- Content driven by simple TOML data files rather than a database\n- Includes opensoruce files nad a way to track them\n\n## Tech stack\n\nBuilt with **Astro**, content authored in **TOML**, deployed on **GitHub Pages**.\n\n## Status\n\nLive at alliedalgos.org. Being one of the earlier Astro sites I built, it's part of what convinced me to rebuild this portfolio in Astro too.\n\n[Visit alliedalgos.org →](https://alliedalgos.org)\n"
+    },
+    {
+      "slug": "bears-website",
+      "title": "Bears Website",
+      "summary": "The first webstie i have ever made.",
+      "tags": [
+        "HTML",
+        "CSS"
+      ],
+      "learned": [
+        "That a stylesheet could change everything on a page at once",
+        "Basic HTML structure — headings, paragraphs, images, links",
+        "That shipping something and showing it to someone is the whole point"
+      ],
+      "url": "https://sites.google.com/view/bearbysid/untitled-page",
+      "color": "#ca8a04",
+      "order": 8,
+      "featured": false,
+      "date": "2021-01-01",
+      "image": "bears-website.webp",
+      "image_alt": "The Bears website, my first web project",
+      "body": "## Overview\n\nThis was my first webstie i ever made. I made it following a Coedacademy tutorial when i was in 3rd grade, and this is really the beginning to my coding journey. I was a very new learner adn didnt reaseach mush. So when i went about n how to put my wesite on the web I used teh emed feature in google sites andput my html code there. M code IDE was microsoft notepad.\n\n## Tech Stack\n\n**HTML** and **CSS**\nVery Basic, accomplished the task\n\n## What it taught me\n\n - Basic Structuring of a html file\n - How to put a img\n - How to put text\n"
+    },
+    {
+      "slug": "ctftc",
+      "title": "CTFTC",
+      "summary": "A Website for  Connecticut First Tech Challenge forbdisplaying event data and other info. Made in collab with FTC #7034 ",
+      "tags": [
+        "Svelte",
+        "Auth",
+        "Admin Page"
+      ],
+      "url": "https://connecticutftc.org",
+      "color": "#ff6f91",
+      "featured": true,
+      "order": 2,
+      "date": "2026-08-10",
+      "body": "## Overview\n<<<<<<< HEAD\nMade in partnership with FTC Team #7034sid\n\n=======\n\nComprehensive website for  Connecticut First Tech Challenge and displaying event data and contact info.\n>>>>>>> fc7dcf74ebd2ade1ea419ed705ca0279ea7d423d\n## What it does\n\n-  Displays all events with a quick voluntwer sign up adn pics for all events \n-  has an admin page to edit data\n-  a full newsletter sender and contact form\n\n## Tech stack\n\nBuilt with **Svelte**, an **authentication** layer for accounts and progress tracking, and an **AI**-backed hint system.\n\n## Status\n\nLive at ctftc.robotics-catalyst.org, used as a practice ground ahead of live CTF competitions.\n\n[Visit CTFTC →](https://ctftc.robotics-catalyst.org)\n"
+    },
+    {
+      "slug": "drift",
+      "title": "Drift",
+      "summary": "My own web browser — a floating Zen/Arc-style sidebar, built-in ad and tracker blocking, and dev tools for testing sites on phone and tablet sizes.",
+      "tags": [
+        "Electron",
+        "JavaScript",
+        "React",
+        "Chromium"
+      ],
+      "github": "https://github.com/agsid/drift-browser",
+      "color": "#f472b6",
+      "featured": false,
+      "order": 0,
+      "date": "2026-12-05",
+      "body": "<div class=\"not-prose mb-8 flex flex-wrap items-center gap-3\">\n  <a href=\"https://github.com/agsid/drift-browser/releases/latest/download/Drift-Setup.exe\" class=\"rounded-full bg-[color:var(--color-accent)] px-5 py-2.5 text-sm font-semibold text-white\">Download for Windows ↓</a>\n  <a href=\"https://github.com/agsid/drift-browser/releases/latest/download/Drift.AppImage\" class=\"rounded-full border-2 border-black/80 px-5 py-2.5 text-sm font-semibold dark:border-white/70\">Download for Linux ↓</a>\n</div>\n\n## Overview\n\nDrift is a web browser I built on Chromium (through Electron). It started from wanting Zen Browser's look with Brave's privacy, then grew into the browser I use every day.\n\n## What it does\n\n- **Floating sidebar** with vertical tabs, pinned apps, workspaces with emoji icons, and Media / Downloads / History panels. It shrinks to a strip of site icons and expands when you hover it.\n- **Shields** block ads, trackers and cookie banners, remove tracking parameters from links, and block third-party cookies.\n- **Ctrl+T** opens a search box over a blurred page, with your open tabs, top sites and history.\n- **Island**: a black pill at the top of the page shows what's playing, with play/pause on hover. Notifications grow out of it.\n- **Screenshots**: drag an area to copy it to the clipboard.\n- **Dev tools**: Ctrl+D shows phone and tablet views and a docked console. Localhost pages get an orange glow so you always know you're on a dev build.\n- **Chrome extensions** install straight from the Chrome Web Store.\n\n## Install\n\n- **Windows**: run `Drift-Setup.exe`. It installs Drift for your user (no admin needed) and opens it. The app isn't code-signed yet, so Windows may warn you first: click *More info → Run anyway*.\n- **Linux**: make the AppImage executable (`chmod +x Drift.AppImage`) and open it.\n\nAfter that Drift keeps itself up to date: new versions download in the background and install the next time you close it.\n"
+    },
+    {
+      "slug": "folktales-website",
+      "title": "Folktales Website",
+      "summary": "An interactive collection of traditional folktales from a range of cultures, built to be readable by any age.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "learned": [
+        "Designing type and spacing for long-form reading rather than skimming",
+        "Organising a growing collection so nothing gets buried",
+        "Handling content in several languages and scripts"
+      ],
+      "url": "https://sites.google.com/view/worldtales/other",
+      "color": "#9333ea",
+      "order": 10,
+      "featured": false,
+      "date": "2023-06-01",
+      "image": "folktales-website.webp",
+      "image_alt": "The Folktales website, showing a story collection",
+      "body": "## Overview\n\nA curated set of folktales from different cultures, presented so they are pleasant to actually read rather than just archived.\n\nMost of the work was typography and navigation — the stories are long, and a wall of default-styled text is where readers give up.\n"
+    },
+    {
+      "slug": "java-coded-robot",
+      "title": "Java Coded Robot",
+      "summary": "FTC robot code written in Java — a competition-ready set of files and my working understanding of the language.",
+      "tags": [
+        "Java",
+        "FTC",
+        "Robotics"
+      ],
+      "learned": [
+        "How Java's class structure maps onto a physical robot's subsystems",
+        "Writing autonomous routines that survive a real field instead of a simulator",
+        "Reading someone else's SDK well enough to build on it"
+      ],
+      "github": "https://github.com/agsid/ftc1",
+      "color": "#ea580c",
+      "order": 9,
+      "featured": false,
+      "date": "2024-01-01",
+      "body": "## Overview\n\nI wanted to learn to code an FTC robot in Java rather than blocks, so I did it the direct way — build the whole thing and find out what breaks.\n\nThe repository holds a competition-ready robot: drivetrain, subsystems, and autonomous routines. It is also the clearest record of what I understood about Java at the time.\n"
+    },
+    {
+      "slug": "linux-software-homepage",
+      "title": "Linux Software Homepage",
+      "url": "https://agsid.github.io/portfolio/school/v2.html",
+      "summary": "A homepage for a Linux software project, built around clear feature presentation and readable documentation.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Linux",
+        "Python"
+      ],
+      "learned": [
+        "Laying out documentation so someone can skim it and still find the command they need",
+        "Writing for people who arrive already frustrated",
+        "That a landing page for a tool is a different job than a landing page for a team"
+      ],
+      "color": "#475569",
+      "order": 7,
+      "featured": false,
+      "date": "2025-08-01",
+      "image": "linux-software-homepage.webp",
+      "image_alt": "Homepage for the Linux software project",
+      "body": "## Overview\n\nA homepage and docs entry point for a Linux tool. The design brief was mine and it was simple: someone should be able to land here, understand what the software does, and find the getting-started command without scrolling past marketing.\n\nNot currently deployed anywhere public.\n"
+    },
+    {
+      "slug": "macos-scratch-project",
+      "title": "macOS-inspired Scratch Project",
+      "summary": "A Scratch project recreating the macOS interface, built across 4th to 6th grade. The password system was the part I was proudest of.",
+      "tags": [
+        "Scratch",
+        "Visual Programming",
+        "UI/UX Design"
+      ],
+      "learned": [
+        "The engineering process — plan, build, test, and go again",
+        "That recreating an interface teaches you why its choices were made",
+        "Basic program state, and how a login gate has to hold it"
+      ],
+      "url": "https://scratch.mit.edu/projects/431680875/",
+      "color": "#4b5563",
+      "order": 16,
+      "featured": false,
+      "date": "2021-06-01",
+      "image": "macos-scratch-project.webp",
+      "image_alt": "The macOS-inspired Scratch project",
+      "body": "## Overview\n\nThree school years of on-and-off work rebuilding the macOS interface in Scratch: windows, menus, and a working login screen.\n\nThe password system is the piece I remember most. Getting a program to hold a secret and check it against input was the first time software felt like it had rules of its own.\n"
+    },
+    {
+      "slug": "python-car-dealership",
+      "title": "Python Car Dealership",
+      "summary": "A car dealership program in Python from 2023. I love cars and I love coding — this is where the two met, and where I learned what indentation really means.",
+      "tags": [
+        "Python"
+      ],
+      "learned": [
+        "That Python indentation is syntax, not style, and it will tell you so",
+        "Modelling real things — inventory, prices, buyers — as data structures",
+        "Breaking one long script into functions before it becomes unreadable"
+      ],
+      "url": "https://replit.com/@SiddharthAgra16/test-2",
+      "color": "#1e40af",
+      "order": 12,
+      "featured": false,
+      "date": "2023-01-01",
+      "image": "python-car-dealership.webp",
+      "image_alt": "The Python car dealership program running",
+      "body": "## Overview\n\nA dealership simulator: inventory, pricing, and buying, all in Python. I wrote it because I wanted a project about cars.\n\nIt is also the project where I learned, at length, that Python cares about whitespace.\n"
+    },
+    {
+      "slug": "robolyst",
+      "title": "Robolyst",
+      "summary": "A robotics-team operations suite from the Robotics Catalyst Foundation — rosters, scouting, and season tools in one place.",
+      "tags": [
+        "Svelte",
+        "Postgres",
+        "Canva"
+      ],
+      "url": "https://robolyst.org/",
+      "color": "#4fd1ff",
+      "featured": true,
+      "order": 1,
+      "date": "2026-06-02",
+      "image": "robolyst.webp",
+      "image_alt": "Robolyst",
+      "body": "## Overview\n\nRobolyst is an operations suite built for robotics teams under the Robotics Catalyst Foundation. Teams juggle rosters, scouting notes, and season logistics across spreadsheets and group chats — Robolyst pulls that into one place.\n\n## What it does\n\n- Team rosters and role tracking across a season\n- Scouting data entry and lookup during competitions\n- Season planning tools shared across a team's mentors and students\n\n## Tech stack\n\nBuilt with **Svelte** for the frontend, a **Postgres** database for team and scouting data, and **Canva** integrations for quick asset generation (team graphics, printable scouting sheets).\n\n## Status\n\nLive and used by teams affiliated with the Robotics Catalyst Foundation. Ongoing work focuses on expanding scouting analytics and making onboarding faster for new teams.\n\n[Visit robolyst.org →](https://robolyst.org/)\n"
+    },
+    {
+      "slug": "robotics-team-website-v1",
+      "title": "Robotics Team Website (V1)",
+      "summary": "The first robotics team site — the foundation for getting the team online, focused on the core information and nothing else.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "learned": [
+        "Getting something live beats getting something perfect",
+        "What a team actually needs on a page versus what looks impressive",
+        "Basic page structure and navigation from scratch"
+      ],
+      "url": "https://sidag.w3spaces.com/",
+      "color": "#16a34a",
+      "order": 13,
+      "featured": false,
+      "date": "2024-09-01",
+      "version_of": "robotics-team-website-v3",
+      "version_label": "V1",
+      "image": "robotics-team-website-v1.webp",
+      "image_alt": "The first version of the robotics team website",
+      "body": "## Overview\n\nThe first attempt at putting the robotics team online. It covers the essentials — who the team is, what we do, how to reach us — and not much beyond that.\n\nLooking back, the restraint was mostly a lack of options. But it shipped, and the team had a link to hand out.\n"
+    },
+    {
+      "slug": "robotics-team-website-v2",
+      "title": "Robotics Team Website (V2)",
+      "summary": "The second pass at the team site — updated content, real navigation, and a more dynamic interface.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "learned": [
+        "Navigation design once a site outgrows a single page",
+        "Adding interaction without making the page slower to use",
+        "Rewriting my own code and not being precious about it"
+      ],
+      "url": "https://allied-algorithms.w3spaces.com/",
+      "color": "#16a34a",
+      "order": 14,
+      "featured": false,
+      "date": "2025-01-01",
+      "version_of": "robotics-team-website-v3",
+      "version_label": "V2",
+      "image": "robotics-team-website-v2.webp",
+      "image_alt": "The second version of the robotics team website",
+      "body": "## Overview\n\nV2 took the V1 content and gave it somewhere to live. Real navigation, updated copy, and enough motion to feel current without getting in the way.\n\nThis is the version where I started treating the site as something to maintain rather than something to finish.\n"
+    },
+    {
+      "slug": "robotics-team-website-v3",
+      "title": "Robotics Team Website",
+      "summary": "The team's public site, rebuilt three times — from a single static page to a maintained multi-section site.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "learned": [
+        "Structuring a multi-section site so content can grow without a rewrite",
+        "That the third attempt is where the layout finally stops fighting you",
+        "Writing copy for an audience that isn't me"
+      ],
+      "url": "https://agsid.github.io/website/index.html",
+      "color": "#16a34a",
+      "order": 5,
+      "featured": false,
+      "date": "2025-08-28",
+      "version_label": "V3",
+      "image": "robotics-team-website-v3.webp",
+      "image_alt": "Homepage of the third version of the robotics team website",
+      "body": "## Overview\n\nThis is the third version of the robotics team website. V1 was the bare minimum, V2 added navigation and polish, and V3 is the one that finally holds all the content the team actually wanted on it.\n\nThe jump from V2 was less about new tricks and more about structure. By this point I knew which sections the team kept asking for, so I could lay the page out around them instead of bolting things on afterwards.\n"
+    },
+    {
+      "slug": "secure-login-portal",
+      "title": "Secure Login Portal",
+      "summary": "A login page wired into Google Firebase for authentication and data storage — sign-in that actually persists.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Firebase"
+      ],
+      "learned": [
+        "Wiring a front end to a hosted auth provider instead of faking it",
+        "That storing users is the easy half — handling the failure states is the rest",
+        "Keeping API keys and config out of the parts of the page anyone can read"
+      ],
+      "url": "https://ag-sid.w3spaces.com/login.html",
+      "color": "#4f46e5",
+      "order": 6,
+      "featured": false,
+      "date": "2025-08-28",
+      "image": "secure-login-portal.webp",
+      "image_alt": "Login form for the Firebase-backed portal",
+      "body": "## Overview\n\nMy first project where the front end talked to a real backend. Firebase handled authentication and the database, which let me focus on the part I wanted to learn: what happens between a user typing a password and the app trusting them.\n\nIt taught me more about error handling than anything I had built before. The happy path took an afternoon; the wrong-password, network-dropped, and already-registered paths took considerably longer.\n"
+    },
+    {
+      "slug": "singultech",
+      "title": "SingulTech",
+      "summary": "The public site and hub for SingulTech Robotics — team info, sponsors, and season updates.",
+      "tags": [
+        "Svelte",
+        "Server",
+        "Tailwind"
+      ],
+      "url": "https://singul.tech/",
+      "color": "#ffb84f",
+      "featured": true,
+      "order": 3,
+      "date": "2026-04-18",
+      "body": "## Overview\n\nSingulTech is the public-facing site for SingulTech Robotics — the front door for sponsors, parents, and prospective members to find out who the team is and what they're doing this season.\n\n## What it does\n\n- Team introduction and roster overview\n- Sponsor recognition and sponsorship info\n- Season updates and event announcements\n\n## Tech stack\n\nBuilt with **Svelte** on the frontend, a small **server** backend for content updates, and **Tailwind CSS** for styling.\n\n## Status\n\nLive and maintained alongside the team's season. Content gets refreshed each competition season.\n\n[Visit singul.tech →](https://singul.tech/)\n"
+    },
+    {
+      "slug": "spanish-class-website",
+      "title": "Spanish Class Website",
+      "summary": "A fully responsive Airbnb-style site for Spanish class, built in three days and presented in Spanish. I set the deadline myself.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Español"
+      ],
+      "learned": [
+        "Working to a hard deadline and scoping down to hit it",
+        "Building responsive layouts fast, without a framework to lean on",
+        "Presenting technical work in a second language"
+      ],
+      "url": "https://agsid.w3spaces.com/",
+      "color": "#2563eb",
+      "order": 15,
+      "featured": false,
+      "date": "2025-08-28",
+      "image": "spanish-class-website.webp",
+      "image_alt": "The Airbnb-style Spanish class website",
+      "body": "## Overview\n\nThe assignment was an Airbnb-style listing site, presented to the class in Spanish. I gave myself three days to see whether I could do it.\n\nI made the deadline. With more time the visual design would have been better — but the constraint was the point of the exercise.\n"
+    }
+  ],
+  "posts": [
+    {
+      "slug": "allied-work",
+      "title": "Allied Work - Why I built it",
+      "description": "My thoughts as I went through building Allied Work.",
+      "tags": [
+        "LEGO",
+        "Python",
+        "Server"
+      ],
+      "pub_date": "2026-11-02",
+      "body": "11/2 -> I want to build a platform where users can connect their robot and view it on a webpage with real time updates.\nAudience: FLL Teams interested in leveling up their game\nIdea: A server that runs with their robot code updating in real time. \nThe whole idea is that the best way to complete missions on the mat is for the robot to be self aware of its posistion. No even though it can't calculate it to the full extent I feel that it can help teams because the robot will continuosly be in a loop of goto target posistion and the interface will help the teams get what posistiont he robot thinks its at.\n2\n"
+    },
+    {
+      "slug": "rebuilding-this-site-in-astro",
+      "title": "Rebuilding this site with Astro + Tailwind",
+      "description": "Notes on why I moved this portfolio from a single static page to a full Astro site with content collections.",
+      "tags": [
+        "Astro",
+        "Tailwind",
+        "Meta"
+      ],
+      "pub_date": "2026-08-19",
+      "body": "I started with a single `index.html` — hero, about, projects, contact, all on one page. It worked, but it didn't leave much room for writing anything longer, like an actual case study per project.\n\nRebuilding it in Astro gave me a few things the single page couldn't:\n\n- **Content collections** for projects and blog posts, so adding a new one is just a markdown file, not a new hand-built section.\n- **Per-project pages** with real case-study writeups instead of a three-line card.\n- **A journal** (this) for notes that don't belong on a project page or the about page.\n\nTailwind v4 plugs straight into Astro's Vite config now, no separate integration needed, and Astro's built-in fonts API handles self-hosting Google Fonts without a `<link>` tag to an external CDN.\n\nMore posts to come as I ship more things.\n"
+    },
+    {
+      "slug": "why-svelte-for-team-sites",
+      "title": "Why Svelte for robotics-team sites",
+      "description": "The reasoning behind picking Svelte for Robolyst and SingulTech instead of a heavier framework.",
+      "tags": [
+        "Svelte",
+        "Robotics"
+      ],
+      "pub_date": "2026-08-12",
+      "body": "Both Robolyst and SingulTech run on Svelte. Neither of them needed a big framework — they're mostly forms, tables, and a handful of interactive pages — so a lot of what React or Vue bring to the table would've been overhead.\n\nA few reasons it's held up well for these:\n\n- **Less boilerplate** for the CRUD-heavy screens both sites lean on (rosters, scouting entries, sponsor lists).\n- **Small bundle size**, which matters more than it sounds like when teams are checking scouting data on a phone at a competition venue with bad wifi.\n- **Compiles away**, so there's less runtime overhead to reason about when something's slow.\n\nNeither choice was dogmatic — if a project needs something heavier later, it'll get it. For now, Svelte's been the right amount of tool for the job.\n"
+    }
+  ],
+  "volunteering": [
+    {
+      "order": 1,
+      "role": "Communicaiton Director + DEV",
+      "org": "Robotics Catalyst Foundation",
+      "period": "2025 — present",
+      "desc": "I spend my time coding Robolyst.org a all in one toolkit for FTC Teams and sharing that with the community",
+      "hours": 40,
+      "tags": [
+        "Robotics",
+        "Communications"
+      ],
+      "url": "https://robotics-catalyst.org",
+      "slug": "rcf"
+    },
+    {
+      "order": 2,
+      "role": "Student Mentor",
+      "org": "Allied Algorithms",
+      "period": "2019 — present",
+      "desc": "Continue the team I spent 6 years on and grow it to adapt to new changes while guiding new students to their goal.",
+      "hours": 20,
+      "tags": [
+        "Mentoring",
+        "FIRST"
+      ],
+      "url": "https://alliedalgos.org/",
+      "slug": "alliedlgo"
+    },
+    {
+      "order": 3,
+      "role": "Student Mentor",
+      "org": "SingulTech Robotics",
+      "period": "2026 — present",
+      "desc": "Ramp newer teammates onto the codebase and the build process, from first pull request to competition-day debugging.",
+      "hours": 20,
+      "tags": [
+        "Mentoring",
+        "FIRST"
+      ],
+      "url": "https://singul.tech/",
+      "slug": "singultech-mentor"
+    },
+    {
+      "order": 4,
+      "role": "Teacher",
+      "org": "HindiUSA",
+      "period": "2023 — present",
+      "desc": "I teach Hindi a language to young students",
+      "hours": 150,
+      "tags": [
+        "Teaching"
+      ],
+      "url": "https://hindiusa.org",
+      "slug": "hindiusa"
+    },
+    {
+      "order": 5,
+      "role": "Mentor",
+      "org": "YB World TKD",
+      "period": "2023 — present",
+      "desc": "Help teach student taekwondo and run testing.",
+      "hours": 100,
+      "tags": [
+        "Community",
+        "Leader"
+      ],
+      "url": "https://ybworldtkd.org",
+      "slug": "leadership"
+    }
+  ],
+  "awards": [
+    {
+      "order": 1,
+      "year": "2026",
+      "title": "CAS Nominee",
+      "org": "Connecticut School Association",
+      "desc": "Notinated or being a leader in the school with beign an active citizen with good grades.",
+      "slug": "cas-nominee"
+    },
+    {
+      "order": 2,
+      "year": "2025",
+      "title": "State Champ",
+      "org": "First lego League",
+      "desc": "I lead my FLL team Allied Algorithms to the World Championship by placing 1st throughout hte enitre state.",
+      "slug": "fll-state"
+    }
+  ],
+  "activities": [
+    {
+      "order": 1,
+      "name": "Taekwondo",
+      "role": "Student",
+      "period": "Current",
+      "desc": "Practicing martial arts discipline, forms (poomsae), and sparring while building physical endurance and advancing through belt ranks.",
+      "tags": [
+        "Martial Arts"
+      ],
+      "slug": "taekwondo"
+    },
+    {
+      "order": 2,
+      "name": "SingulTech Robotics",
+      "role": "Team Member",
+      "period": "Current",
+      "desc": "Collaborating on competitive robotics design, mechanical assembly, and programming autonomous and driver-controlled subroutines.",
+      "tags": [
+        "Robotics"
+      ],
+      "url": "https://singul.tech/",
+      "slug": "singultech-robotics"
+    },
+    {
+      "order": 3,
+      "name": "Robolyst",
+      "role": "Team Member",
+      "period": "Current",
+      "desc": "Contributing to software logic, CAD drafting, and strategy formulation for regional robotics competitions.",
+      "tags": [
+        "Robotics"
+      ],
+      "url": "https://robolyst.org",
+      "slug": "robolyst"
+    },
+    {
+      "order": 4,
+      "name": "Cross Country",
+      "role": "Runner",
+      "period": "Current",
+      "desc": "Training and competing in long-distance races, building mental resilience and cardiovascular endurance during the season.",
+      "tags": [
+        "Sports"
+      ],
+      "slug": "cross-country"
+    },
+    {
+      "order": 5,
+      "name": "SingulTech",
+      "role": "Jr. Mentor",
+      "period": "Current",
+      "desc": "Guiding junior team members through fundamentals of robotics programming, mechanical troubleshooting, and match workflow.",
+      "tags": [
+        "Mentoring"
+      ],
+      "url": "https://singul.tech/",
+      "slug": "singultech"
+    }
+  ],
+  "skills": [
+    {
+      "group": "spoken",
+      "name": "English",
+      "level": "Native",
+      "note": "Everyday and technical",
+      "pct": 100,
+      "order": 1
+    },
+    {
+      "group": "spoken",
+      "name": "Hindi",
+      "level": "Fluent",
+      "note": "Spoken at home, Mother Tounge",
+      "pct": 85,
+      "order": 2
+    },
+    {
+      "group": "spoken",
+      "name": "Spanish",
+      "level": "Conversational",
+      "note": "Six years of it and counting",
+      "pct": 50,
+      "order": 3
+    },
+    {
+      "group": "typed",
+      "name": "Java",
+      "level": "Fluent",
+      "note": "Robot code, Have fun",
+      "order": 1
+    },
+    {
+      "group": "typed",
+      "name": "Python",
+      "level": "Fluent",
+      "note": "Scripting, automation",
+      "order": 2
+    },
+    {
+      "group": "typed",
+      "name": "JavaScript / TypeScript",
+      "level": "Fluent",
+      "note": "Nearly all of the web work",
+      "order": 3
+    },
+    {
+      "group": "typed",
+      "name": "C++ / Arduino",
+      "level": "Comfortable",
+      "note": "Microcontrollers and sensors",
+      "order": 4
+    },
+    {
+      "group": "typed",
+      "name": "HTML / CSS",
+      "level": "Fluent",
+      "note": "Hand-written more often than not, Started in 3rd grade",
+      "order": 5
+    },
+    {
+      "group": "typed",
+      "name": "SQL",
+      "level": "Comfortable",
+      "note": "Postgres schemas and queries",
+      "order": 6
+    },
+    {
+      "group": "typed",
+      "name": "Svelte",
+      "level": "Daily driver",
+      "note": "Framework — anything interactive",
+      "order": 7
+    },
+    {
+      "group": "typed",
+      "name": "Astro",
+      "level": "Fluent",
+      "note": "Framework — content-heavy sites",
+      "order": 8
+    },
+    {
+      "group": "typed",
+      "name": "Tailwind",
+      "level": "Fluent",
+      "note": "Framework — styling, everywhere",
+      "order": 9
+    },
+    {
+      "group": "typed",
+      "name": "Node.js",
+      "level": "Comfortable",
+      "note": "Runtime — small servers and scripts",
+      "order": 10
+    },
+    {
+      "group": "mechanical",
+      "name": "Onshape",
+      "level": "Comfortable",
+      "note": "Day-to-day CAD for team parts",
+      "order": 1
+    },
+    {
+      "group": "mechanical",
+      "name": "3D printing",
+      "level": "Fluent",
+      "note": "Design to print,",
+      "order": 2
+    },
+    {
+      "group": "mechanical",
+      "name": "Wiring & soldering",
+      "level": "Comfortable",
+      "note": "Sensors, motor controllers, harnesses",
+      "order": 3
+    },
+    {
+      "group": "mechanical",
+      "name": "Power tools & shop",
+      "level": "Fluent",
+      "note": "Drill press, Sander",
+      "order": 4
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Who is Sid Agrawal?",
+      "answer": "Siddharth (Sid) Agrawal is a student developer based in Connecticut who builds robotics team software and fast web apps, and designs and builds custom metal robots for FTC (FIRST Tech Challenge).",
+      "order": 1
+    },
+    {
+      "question": "What does Sid Agrawal work on?",
+      "answer": "Two things: robotics (designing robots in Onshape CAD, 3D printing parts, assembling them and programming them in Java and C++) and web (building websites and tools for teams and organizations).",
+      "order": 2
+    },
+    {
+      "question": "What technologies does Sid use?",
+      "answer": "Astro, Svelte, Java, Python, Arduino, and CAD with 3D printing.",
+      "order": 3
+    },
+    {
+      "question": "How can I contact Sid?",
+      "answer": "Email contact@sidagrawal.com about internships, collaborations, or robotics and web projects, or find him on GitHub at github.com/agsid.",
+      "order": 4
+    }
+  ],
+  "focus_areas": [
+    {
+      "title": "Robotics",
+      "description": "Design robots in Onshape CAD, 3D print components, and assemble them using a mix of metal and plastic parts. Afterward, I program them using languages like Java and C++.",
+      "order": 1
+    },
+    {
+      "title": "Web",
+      "description": "Build websites for teams and organizations to enhance their online presence and drive traffic.",
+      "order": 2
+    }
+  ],
+  "timeline": [
+    {
+      "track": "root",
+      "year": "2018",
+      "title": "First lines of code",
+      "description": "Started teaching myself to program, mostly out of curiosity.",
+      "order": 1
+    },
+    {
+      "track": "school",
+      "year": "2019",
+      "title": "Joined the robotics team",
+      "description": "Started on a FIRST robotics team, learning hardware and firmware alongside code.",
+      "order": 1
+    },
+    {
+      "track": "school",
+      "year": "2021",
+      "title": "Started CTFs",
+      "description": "Got into capture-the-flag competitions and started building tools around them.",
+      "order": 2
+    },
+    {
+      "track": "school",
+      "year": "2023",
+      "title": "Took CS coursework seriously",
+      "description": "Moved from tinkering to structured fundamentals — data structures, systems, the basics.",
+      "order": 3
+    },
+    {
+      "track": "school",
+      "year": "2025",
+      "title": "Started mentoring",
+      "description": "Helping newer teammates ramp up on the tools I'd built.",
+      "order": 4
+    },
+    {
+      "track": "projects",
+      "year": "2020",
+      "title": "Started building for RCF",
+      "description": "First internal tools for teams at the Robotics Catalyst Foundation.",
+      "order": 1
+    },
+    {
+      "track": "projects",
+      "year": "2022",
+      "title": "Shipped Robolyst",
+      "description": "Rosters, scouting, and season tools for robotics teams, in one place.",
+      "order": 2
+    },
+    {
+      "track": "projects",
+      "year": "2023",
+      "title": "Built CTFTC",
+      "description": "A capture-the-flag training ground for competition practice.",
+      "order": 3
+    },
+    {
+      "track": "projects",
+      "year": "2025",
+      "title": "Launched SingulTech + AlliedAlgos",
+      "description": "Public sites for a robotics team and a competitive-programming community.",
+      "order": 4
+    },
+    {
+      "track": "merge",
+      "year": "2026",
+      "title": "Now",
+      "description": "Building robotics and web tools, full time.",
+      "order": 1
+    }
+  ],
+  "badges": [
+    {
+      "label": "Building @ Robolyst",
+      "muted": ".org",
+      "url": "https://robolyst.org",
+      "color": "#ffd8bf",
+      "top": 22,
+      "side": "left",
+      "offset": 6,
+      "tilt": -6,
+      "tilt_mobile": -3,
+      "order": 1
+    },
+    {
+      "label": "ConnecticutFTC",
+      "muted": ".org",
+      "url": "https://connecticutftc.org",
+      "color": "#ffe6a8",
+      "top": 18,
+      "side": "right",
+      "offset": 7,
+      "tilt": 6,
+      "tilt_mobile": 2,
+      "order": 2
+    },
+    {
+      "label": "Chrome Extension",
+      "color": "#ff6f91",
+      "top": 46,
+      "side": "left",
+      "offset": 10,
+      "tilt": 3,
+      "tilt_mobile": 3,
+      "order": 3
+    },
+    {
+      "label": "Singul",
+      "muted": ".",
+      "suffix": "Tech",
+      "url": "https://singul.tech/",
+      "color": "#ffb84f",
+      "top": 48,
+      "side": "right",
+      "offset": 11,
+      "tilt": -3,
+      "tilt_mobile": -2,
+      "order": 4
+    },
+    {
+      "label": "AlliedAlgos",
+      "muted": ".org",
+      "url": "https://alliedalgos.org",
+      "color": "#7ee08a",
+      "top": 64,
+      "side": "right",
+      "offset": 17,
+      "tilt": 6,
+      "tilt_mobile": 3,
+      "order": 5
+    }
+  ]
+}

@@ -1,10 +1,8 @@
 import rss from "@astrojs/rss";
-import { getCollection } from "astro:content";
+import { getPosts } from "../lib/data";
 
 export async function GET(context) {
-  const posts = (await getCollection("blog")).sort(
-    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-  );
+  const posts = await getPosts();
   return rss({
     title: "Siddharth Agrawal — Journal",
     description: "Notes from Sid Agrawal on robotics and building on the web.",
@@ -14,7 +12,7 @@ export async function GET(context) {
       description: p.data.description,
       pubDate: p.data.pubDate,
       link: `/blog/${p.id}/`,
-      categories: p.data.tags ?? [],
+      categories: p.data.tags,
     })),
     customData: "<language>en-us</language>",
   });

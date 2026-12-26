@@ -1,13 +1,9 @@
 ---
-import { getCollection } from "astro:content";
-import { Image } from "astro:assets";
+import { getAwards } from "../lib/data";
+import MediaImage from "../components/MediaImage.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-// Entries live in src/content/awards/*.json — add photos by dropping them in
-// src/assets/awards/ and setting "image".
-const awards = (await getCollection("awards")).sort(
-    (a, b) => a.data.order - b.data.order,
-);
+const awards = await getAwards();
 ---
 
 <BaseLayout
@@ -40,8 +36,7 @@ const awards = (await getCollection("awards")).sort(
 
             <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {awards.map((entry) => {
-                    const { year, title, org, desc, url, image, imageAlt } =
-                        entry.data;
+                    const { year, title, org, desc, url, image, imageAlt } = entry;
                     const Tag = url ? "a" : "div";
                     return (
                         <Tag
@@ -56,7 +51,7 @@ const awards = (await getCollection("awards")).sort(
                         >
                             {image ? (
                                 <div class="entry-photo">
-                                    <Image
+                                    <MediaImage
                                         src={image}
                                         alt={imageAlt ?? `${title}, ${org}`}
                                         widths={[400, 800]}

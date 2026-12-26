@@ -1,17 +1,14 @@
 ---
-import { getCollection } from "astro:content";
+import { getBadges, getPosts, getProjects, getSkills } from "../lib/data";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import CursorSelectAnimation from "../components/CursorSelectAnimation.astro";
 import { Image } from "astro:assets";
 import sidPhoto from "../assets/sid-portrait.jpg";
 
-const projects = (await getCollection("projects"))
-    .filter((p) => p.data.featured && !p.data.versionOf)
-    .sort((a, b) => a.data.order - b.data.order);
-const posts = (await getCollection("blog"))
-    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-    .slice(0, 2);
+const projects = (await getProjects()).filter((p) => p.data.featured && !p.data.versionOf);
+const posts = (await getPosts()).slice(0, 2);
+const badges = await getBadges();
 
 const NAME = "Sid Agrawal";
 
@@ -24,87 +21,10 @@ const aboutHeadingLines = [
 const aboutHeading = aboutHeadingLines.join(" ");
 
 // Languages are two genuinely different things, so they get two lists.
-const spoken = [
-    {
-        name: "English",
-        level: "Native",
-        note: "Everyday and technical",
-        pct: 100,
-    },
-    {
-        name: "Hindi",
-        level: "Fluent",
-        note: "Spoken at home, Mother Tounge",
-        pct: 85,
-    },
-    {
-        name: "Spanish",
-        level: "Conversational",
-        note: "Six years of it and counting",
-        pct: 50,
-    },
-];
-
-// Languages first, then the frameworks written in them. The box scrolls.
-const typed = [
-    { name: "Java", level: "Fluent", note: "Robot code, Have fun" },
-    {
-        name: "Python",
-        level: "Fluent",
-        note: "Scripting, automation",
-    },
-    {
-        name: "JavaScript / TypeScript",
-        level: "Fluent",
-        note: "Nearly all of the web work",
-    },
-    {
-        name: "C++ / Arduino",
-        level: "Comfortable",
-        note: "Microcontrollers and sensors",
-    },
-    {
-        name: "HTML / CSS",
-        level: "Fluent",
-        note: "Hand-written more often than not, Started in 3rd grade",
-    },
-    { name: "SQL", level: "Comfortable", note: "Postgres schemas and queries" },
-    {
-        name: "Svelte",
-        level: "Daily driver",
-        note: "Framework — anything interactive",
-    },
-    { name: "Astro", level: "Fluent", note: "Framework — content-heavy sites" },
-    {
-        name: "Tailwind",
-        level: "Fluent",
-        note: "Framework — styling, everywhere",
-    },
-    {
-        name: "Node.js",
-        level: "Comfortable",
-        note: "Runtime — small servers and scripts",
-    },
-];
-
-const mechanical = [
-    {
-        name: "Onshape",
-        level: "Comfortable",
-        note: "Day-to-day CAD for team parts",
-    },
-    { name: "3D printing", level: "Fluent", note: "Design to print," },
-    {
-        name: "Wiring & soldering",
-        level: "Comfortable",
-        note: "Sensors, motor controllers, harnesses",
-    },
-    {
-        name: "Power tools & shop",
-        level: "Fluent",
-        note: "Drill press, Sander",
-    },
-];
+const skills = await getSkills();
+const spoken = skills.filter((s) => s.group === "spoken");
+const typed = skills.filter((s) => s.group === "typed");
+const mechanical = skills.filter((s) => s.group === "mechanical");
 ---
 
 <BaseLayout title="Sid Ag">
@@ -112,80 +32,38 @@ const mechanical = [
         <section class="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 py-24 text-center">
             <!-- Floating badges scattered around the hero (desktop) -->
             <div class="pointer-events-none absolute inset-0 hidden lg:block">
-                <a
-                    href="https://robolyst.org"
-                    target="_blank"
-                    rel="noopener"
-                    class="hero-badge pointer-events-auto absolute top-[22%] left-[6%] -rotate-6 bg-[#ffd8bf]"
-                >
-                    Building @ Robolyst<span class="text-gray-500">.org</span>
-                </a>
-                <a
-                    href="https://connecticutftc.org"
-                    target="_blank"
-                    rel="noopener"
-                    class="hero-badge pointer-events-auto absolute top-[18%] right-[7%] rotate-6 bg-[#ffe6a8]"
-                >
-                    ConnecticutFTC<span class="text-gray-500">.org</span>
-                </a>
-                <span class="hero-badge absolute top-[46%] left-[10%] rotate-3 bg-[#ff6f91]">
-                    Chrome Extension
-                </span>
-                <a
-                    href="https://singul.tech/"
-                    target="_blank"
-                    rel="noopener"
-                    class="hero-badge pointer-events-auto absolute top-[48%] right-[11%] -rotate-3 bg-[#ffb84f]"
-                >
-                    Singul<span class="text-gray-500">.</span>Tech
-                </a>
-                <a
-                    href="https://alliedalgos.org"
-                    target="_blank"
-                    rel="noopener"
-                    class="hero-badge pointer-events-auto absolute top-[64%] right-[17%] rotate-6 bg-[#7ee08a]"
-                >
-                    AlliedAlgos<span class="text-gray-500">.org</span>
-                </a>
+                {badges.map((badge) => {
+                    const Tag = badge.url ? "a" : "span";
+                    return (
+                        <Tag
+                            {...(badge.url ? { href: badge.url, target: "_blank", rel: "noopener" } : {})}
+                            class:list={["hero-badge absolute", badge.url && "pointer-events-auto"]}
+                            style={`top:${badge.top}%;${badge.side}:${badge.offset}%;rotate:${badge.tilt}deg;background:${badge.color}`}
+                        >
+                            {badge.label}
+                            {badge.muted && <span class="text-gray-500">{badge.muted}</span>}
+                            {badge.suffix}
+                        </Tag>
+                    );
+                })}
             </div>
 
             <!-- Same badges, in normal flow so they show on mobile too -->
             <div class="mx-auto mt-8 flex max-w-sm flex-wrap items-center justify-center gap-3 lg:hidden">
-                <a
-                    href="https://robolyst.org"
-                    target="_blank"
-                    rel="noopener"
-                    class="hero-badge -rotate-3 bg-[#ffd8bf]"
-                >
-                    Building @ Robolyst<span class="text-gray-500">.org</span>
-                </a>
-                <a
-                    href="https://connecticutftc.org"
-                    target="_blank"
-                    rel="noopener"
-                    class="hero-badge rotate-2 bg-[#ffe6a8]"
-                >
-                    ConnecticutFTC<span class="text-gray-500">.org</span>
-                </a>
-                <span class="hero-badge rotate-3 bg-[#ff6f91]">
-                    Chrome Extension
-                </span>
-                <a
-                    href="https://singul.tech/"
-                    target="_blank"
-                    rel="noopener"
-                    class="hero-badge -rotate-2 bg-[#ffb84f]"
-                >
-                    Singul<span class="text-gray-500">.</span>Tech
-                </a>
-                <a
-                    href="https://alliedalgos.org"
-                    target="_blank"
-                    rel="noopener"
-                    class="hero-badge rotate-3 bg-[#7ee08a]"
-                >
-                    AlliedAlgos<span class="text-gray-500">.org</span>
-                </a>
+                {badges.map((badge) => {
+                    const Tag = badge.url ? "a" : "span";
+                    return (
+                        <Tag
+                            {...(badge.url ? { href: badge.url, target: "_blank", rel: "noopener" } : {})}
+                            class="hero-badge"
+                            style={`rotate:${badge.tilt_mobile}deg;background:${badge.color}`}
+                        >
+                            {badge.label}
+                            {badge.muted && <span class="text-gray-500">{badge.muted}</span>}
+                            {badge.suffix}
+                        </Tag>
+                    );
+                })}
             </div>
 
             <div class="mx-auto w-full max-w-3xl">
@@ -524,6 +402,7 @@ const mechanical = [
                                             year: "numeric",
                                             month: "long",
                                             day: "numeric",
+                                            timeZone: "UTC",
                                         },
                                     )}
                                 </p>
@@ -539,7 +418,7 @@ const mechanical = [
                                     {post.data.description}
                                 </p>
                             </div>
-                            {post.data.tags && (
+                            {post.data.tags.length > 0 && (
                                 <div class="mt-4 flex flex-wrap gap-2">
                                     {post.data.tags
                                         .slice(0, 3)

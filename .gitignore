@@ -5,3 +5,5 @@ dist/
 .DS_Store
 .claude/
 skills-lock.json
+pocketbase/pocketbase
+pocketbase/pb_data/

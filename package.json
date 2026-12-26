@@ -6,16 +6,23 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "start": "node ./dist/server/entry.mjs",
+    "pb": "./pocketbase/serve.sh",
     "preview": "astro preview"
   },
   "dependencies": {
+    "@astrojs/markdown-satteri": "^0.5.1",
+    "@astrojs/node": "^11.2.2",
     "@astrojs/rss": "^4.0.19",
-    "@astrojs/sitemap": "^3.7.3",
-    "astro": "^7.2.4",
-    "astro-robots-txt": "^1.0.0"
+    "astro": "^7.5.3",
+    "pocketbase": "^0.29.0",
+    "sharp": "^0.34.5"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.3",
     "tailwindcss": "^4.3.3"
+  },
+  "engines": {
+    "node": ">=22.12"
   }
 }

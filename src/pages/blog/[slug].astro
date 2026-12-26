@@ -1,21 +1,16 @@
 ---
-import { getCollection, render } from "astro:content";
+import { getPosts } from "../../lib/data";
+import { renderMarkdown } from "../../lib/markdown";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
-export async function getStaticPaths() {
-  const posts = await getCollection("blog");
-  return posts.map((post) => ({
-    params: { slug: post.id },
-    props: { post },
-  }));
-}
+const post = (await getPosts()).find((p) => p.id === Astro.params.slug);
+if (!post) return Astro.rewrite("/404/");
 
-const { post } = Astro.props;
 const { title, description, pubDate, tags } = post.data;
-const { Content } = await render(post);
+const html = await renderMarkdown(post.body);
 ---
 
-<BaseLayout breadcrumbs={[{ name: "Journal", path: "/blog/" }, { name: title, path: `/blog/${post.id}/` }]} title={title} description={description} type="article" publishedDate={pubDate} tags={tags ?? []}>
+<BaseLayout breadcrumbs={[{ name: "Journal", path: "/blog/" }, { name: title, path: `/blog/${post.id}/` }]} title={title} description={description} type="article" publishedDate={pubDate} tags={tags}>
   <main class="px-6 py-16">
     <div class="mx-auto max-w-2xl">
       <a href="/blog/" class="text-sm font-semibold text-black/50 hover:text-black dark:text-white/50 dark:hover:text-white">
@@ -23,11 +18,11 @@ const { Content } = await render(post);
       </a>
 
       <p class="mt-4 text-xs text-black/40 dark:text-white/40">
-        {pubDate.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+        {pubDate.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}
       </p>
       <h1 class="mt-2 font-display text-4xl font-bold">{title}</h1>
 
-      {tags && (
+      {tags.length > 0 && (
         <div class="mt-4 flex flex-wrap gap-2">
           {tags.map((tag: string) => (
             <span class="rounded-full bg-black/5 px-3 py-1 text-xs font-semibold text-black/60 dark:bg-white/10 dark:text-white/60">
@@ -37,9 +32,7 @@ const { Content } = await render(post);
         </div>
       )}
 
-      <article class="prose-case mt-10">
-        <Content />
-      </article>
+      <article class="prose-case mt-10" set:html={html} />
     </div>
   </main>
 </BaseLayout>

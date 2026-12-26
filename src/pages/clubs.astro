@@ -1,24 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import activitiesData from "../content/activities/activities.json";
+import MediaImage from "../components/MediaImage.astro";
+import { getActivities } from "../lib/data";
 
-// TypeScript interface for type safety and autocompletion
-interface Activity {
-    order?: number;
-    name: string;
-    role: string;
-    period: string;
-    desc: string;
-    tags?: string[];
-    url?: string;
-    image?: string;
-    imageAlt?: string;
-}
-
-// Direct JSON import eliminates content collection resolution issues for flat arrays
-const activities: Activity[] = (activitiesData as Activity[]).sort(
-    (a, b) => (a.order ?? 0) - (b.order ?? 0),
-);
+const activities = await getActivities();
 ---
 
 <BaseLayout
@@ -50,7 +35,7 @@ const activities: Activity[] = (activitiesData as Activity[]).sort(
                         role,
                         period,
                         desc,
-                        tags = [],
+                        tags,
                         url,
                         image,
                         imageAlt,
@@ -60,11 +45,11 @@ const activities: Activity[] = (activitiesData as Activity[]).sort(
                         <article class="entry-card">
                             {image && (
                                 <div class="entry-photo">
-                                    <img
+                                    <MediaImage
                                         src={image}
                                         alt={imageAlt ?? `${role} at ${name}`}
-                                        loading="lazy"
-                                        decoding="async"
+                                        widths={[400, 800]}
+                                        sizes="(min-width: 640px) 24rem, 100vw"
                                     />
                                 </div>
                             )}
@@ -159,7 +144,7 @@ const activities: Activity[] = (activitiesData as Activity[]).sort(
         border-bottom-color: rgba(255, 255, 255, 0.7);
     }
 
-    .entry-photo img {
+    .entry-photo :global(img) {
         display: block;
         width: 100%;
         aspect-ratio: 16 / 10;

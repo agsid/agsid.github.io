@@ -1,15 +1,11 @@
 ---
-import { getCollection } from "astro:content";
-import { Image } from "astro:assets";
+import { getVolunteering } from "../lib/data";
+import MediaImage from "../components/MediaImage.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-// Entries live in src/content/volunteering/volunteering.json — add photos by
-// dropping them in src/assets/volunteering/ and setting "image".
-const volunteering = (await getCollection("volunteering")).sort(
-    (a, b) => a.data.order - b.data.order,
-);
+const volunteering = await getVolunteering();
 const totalHours = volunteering.reduce(
-    (sum, entry) => sum + entry.data.hours,
+    (sum, entry) => sum + entry.hours,
     0,
 );
 ---
@@ -57,12 +53,12 @@ const totalHours = volunteering.reduce(
                         url,
                         image,
                         imageAlt,
-                    } = entry.data;
+                    } = entry;
                     return (
                         <article class="entry-card">
                             {image && (
                                 <div class="entry-photo">
-                                    <Image
+                                    <MediaImage
                                         src={image}
                                         alt={imageAlt ?? `${role} at ${org}`}
                                         widths={[400, 800]}

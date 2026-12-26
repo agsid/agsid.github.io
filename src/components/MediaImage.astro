@@ -1,0 +1,21 @@
+---
+// <img> with a srcset for an image stored in PocketBase.
+interface Props {
+  src: string;
+  alt: string;
+  widths: number[];
+  sizes: string;
+  class?: string;
+}
+const { src, alt, widths, sizes, class: className } = Astro.props;
+---
+
+<img
+  src={`${src}?w=${widths.at(-1)}`}
+  srcset={widths.map((w) => `${src}?w=${w} ${w}w`).join(", ")}
+  sizes={sizes}
+  alt={alt}
+  class={className}
+  loading="lazy"
+  decoding="async"
+/>

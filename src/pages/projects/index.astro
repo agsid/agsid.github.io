@@ -1,12 +1,10 @@
 ---
-import { getCollection } from "astro:content";
+import { getProjects } from "../../lib/data";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ProjectCard from "../../components/ProjectCard.astro";
 import ProjectTile from "../../components/ProjectTile.astro";
 
-const all = (await getCollection("projects"))
-  .filter((p) => !p.data.versionOf)
-  .sort((a, b) => a.data.order - b.data.order);
+const all = (await getProjects()).filter((p) => !p.data.versionOf);
 const featured = all.filter((p) => p.data.featured);
 ---
 

@@ -4,36 +4,12 @@ import BranchTimeline from "../components/BranchTimeline.astro";
 import { Image } from "astro:assets";
 import sidCutout from "../assets/sid-top.JPEG";
 
-const focus = [
-    {
-        title: "Robotics",
-        desc: "Design robots in Onshape CAD, 3D print components, and assemble them using a mix of metal and plastic parts. Afterward, I program them using languages like Java and C++.",
-    },
-    {
-        title: "Web",
-        desc: "Build websites for teams and organizations to enhance their online presence and drive traffic.",
-    },
-];
+import { getFaqs, getFocusAreas } from "../lib/data";
+
+const focus = await getFocusAreas();
 
 // Visible Q&A — also emitted as FAQPage JSON-LD so answer engines can quote it.
-const faqs = [
-    {
-        q: "Who is Sid Agrawal?",
-        a: "Siddharth (Sid) Agrawal is a student developer based in Connecticut who builds robotics team software and fast web apps, and designs and builds custom metal robots for FTC (FIRST Tech Challenge).",
-    },
-    {
-        q: "What does Sid Agrawal work on?",
-        a: "Two things: robotics (designing robots in Onshape CAD, 3D printing parts, assembling them and programming them in Java and C++) and web (building websites and tools for teams and organizations).",
-    },
-    {
-        q: "What technologies does Sid use?",
-        a: "Astro, Svelte, Java, Python, Arduino, and CAD with 3D printing.",
-    },
-    {
-        q: "How can I contact Sid?",
-        a: "Email contact@sidagrawal.com about internships, collaborations, or robotics and web projects, or find him on GitHub at github.com/agsid.",
-    },
-];
+const faqs = (await getFaqs()).map((f) => ({ q: f.question, a: f.answer }));
 const faqSchema = {
     "@type": "FAQPage",
     mainEntity: faqs.map((f) => ({
@@ -96,7 +72,7 @@ const faqSchema = {
                     <div class="rounded-2xl border border-black/10 bg-white p-5 dark:border-white/10 dark:bg-[#1b1b1f]">
                         <h3 class="font-display font-bold">{f.title}</h3>
                         <p class="mt-2 text-sm text-black/60 dark:text-white/60">
-                            {f.desc}
+                            {f.description}
                         </p>
                     </div>
                 ))}

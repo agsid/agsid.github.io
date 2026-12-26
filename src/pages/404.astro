@@ -1,0 +1,13 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+Astro.response.status = 404;
+---
+
+<BaseLayout title="Page not found" noindex>
+  <main class="px-6 py-24 text-center">
+    <h1 class="font-display text-4xl font-bold">Page not found</h1>
+    <a href="/" class="mt-6 inline-block font-semibold text-[color:var(--color-accent)] dark:text-[color:var(--color-accent-dark)]">
+      Back home →
+    </a>
+  </main>
+</BaseLayout>
